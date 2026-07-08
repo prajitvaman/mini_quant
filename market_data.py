@@ -6,7 +6,8 @@ class MarketData:
     @staticmethod
     def get_stock_data(tickers, start_date, end_date):
         """Downloads historical stock data and handles missing values."""
-        data = yf.download(tickers, start=start_date, end=end_date)['Adj Close']
+        # CHANGED: 'Adj Close' to 'Close'
+        data = yf.download(tickers, start=start_date, end=end_date)['Close'] 
         return data.dropna()
         
     @staticmethod
